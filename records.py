@@ -15,4 +15,4 @@ def view_students(students):
         print("Semester:", student["Semester"])
         print("Email:", student["Email"])
 
-    print("----------------------")
+        print("----------------------")
