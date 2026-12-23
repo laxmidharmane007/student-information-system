@@ -1,24 +1,26 @@
-name: Java CI
+name: Python CI
 
 on:
   push:
     branches: [main]
+
   pull_request:
     branches: [main]
 
 jobs:
-  build:
+  test:
+
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          java-version: '17'
-          distribution: 'temurin'
+          python-version: '3.11'
 
-      - name: Build and Test
-        run: mvn clean verify
+      - name: Run Tests
+        run: python -m unittest -v
